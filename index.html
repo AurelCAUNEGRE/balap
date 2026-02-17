@@ -1,0 +1,102 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invitation Balap - Vendredi 20 février 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow glow-1" aria-hidden="true"></div>
+  <div class="bg-glow glow-2" aria-hidden="true"></div>
+
+  <main class="page">
+    <section class="hero card">
+      <div class="hero-copy">
+        <div class="hero-top">
+          <img class="logo-badge" src="assets/balap-front.jpg" alt="Logo Balap" />
+          <p class="eyebrow">Invitation officielle</p>
+        </div>
+        <h1>Balap au Pyla</h1>
+        <p class="subtitle">Vendredi <strong>20 février 2026</strong>, on se retrouve au Balap pour une nuit clubbing entre terrasse, bar néon et dancefloor.</p>
+        <div class="tags">
+          <span>20.02.2026</span>
+          <span>À partir de 23:00</span>
+          <span>Le Pyla</span>
+        </div>
+        <div class="cta-actions">
+          <button id="icsBtn" class="btn">Ajouter à l'agenda</button>
+          <button id="shareBtn" class="btn btn-ghost">Partager l'invitation</button>
+        </div>
+      </div>
+      <figure class="hero-image">
+        <img src="assets/fille.jpg" alt="Bar du Balap avec la serveuse en lumière violette" class="hero-girl" />
+      </figure>
+      <p id="shareStatus" class="share-status" aria-live="polite"></p>
+    </section>
+
+    <section class="card vibe-strip" aria-label="Ambiance soirée">
+      <p>Open format club</p>
+      <p>Cocktails & dancefloor</p>
+      <p>Dress code: chic décontracté</p>
+      <p>Spot iconique du Pyla</p>
+    </section>
+
+    <section class="countdown card" aria-labelledby="countdown-title">
+      <h2 id="countdown-title">Compte à rebours</h2>
+      <p>Jusqu'à l'ouverture du Balap le vendredi 20 février 2026 à 23:00 (Europe/Paris).</p>
+      <div class="timer" role="timer" aria-live="polite">
+        <div class="time-box"><span id="days">00</span><small>Jours</small></div>
+        <div class="time-box"><span id="hours">00</span><small>Heures</small></div>
+        <div class="time-box"><span id="minutes">00</span><small>Minutes</small></div>
+        <div class="time-box"><span id="seconds">00</span><small>Secondes</small></div>
+      </div>
+    </section>
+
+    <section class="details">
+      <article class="card info">
+        <h3>Lieu</h3>
+        <p><strong>Balap Le Pyla</strong><br>242 Boulevard de l'Océan<br>33115 Pyla-sur-Mer (La Teste-de-Buch)</p>
+        <p>Ambiance: club de nuit, cocktails, dancefloor, terrasse.</p>
+        <p class="links">
+          <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=242+Boulevard+de+l%27Oc%C3%A9an%2C+33115+Pyla-sur-Mer">Ouvrir sur Maps</a>
+          <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://www.lebalap.com/">Site officiel</a>
+        </p>
+      </article>
+
+      <article class="card mood" aria-labelledby="mood-title">
+        <h3 id="mood-title">Ambiance de la soirée</h3>
+        <div class="mood-grid">
+          <figure class="mood-card">
+            <img src="assets/balap-bar.jpg" alt="Terrasse du Balap avec foule en soirée" />
+            <figcaption>Terrasse pleine et énergie collective</figcaption>
+          </figure>
+          <figure class="mood-card">
+            <img src="assets/balap-crowd.jpg" alt="Bar du Balap, lumières violettes et roses" />
+            <figcaption>Bar lumineux et service en continu</figcaption>
+          </figure>
+          <figure class="mood-card">
+            <img src="assets/balap-extra.jpg" alt="Entrée du Balap de nuit" />
+            <figcaption>Entrée iconique du Balap</figcaption>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <section class="card notes">
+      <h3>Infos pratiques</h3>
+      <ul>
+        <li>Date: vendredi 20 février 2026</li>
+        <li>Format: soirée au Balap, au Pyla</li>
+        <li>Conseil: arrive tôt pour éviter l'attente à l'entrée</li>
+      </ul>
+      <p>Source lieu: site officiel Balap + Office de Tourisme de La Teste de Buch.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
