@@ -58,6 +58,20 @@
       </div>
     </section>
 
+    <section class="card signup" aria-labelledby="signup-title">
+      <h2 id="signup-title">Qui est dispo vendredi ?</h2>
+      <p>Ajoute ton nom et ton objectif pour vendredi, tout le monde voit la liste avec ce lien.</p>
+      <form id="availabilityForm" class="availability-form">
+        <label for="fullName">Nom Prénom</label>
+        <input id="fullName" name="fullName" type="text" maxlength="80" placeholder="Ex: Dupont Camille" required />
+        <label for="goal">Objectif de vendredi</label>
+        <textarea id="goal" name="goal" rows="3" maxlength="240" placeholder="Ex: Danser jusqu'à la fermeture et ramener 2 potes." required></textarea>
+        <button type="submit" class="btn">S'inscrire</button>
+      </form>
+      <p id="availabilityStatus" class="availability-status" aria-live="polite"></p>
+      <ul id="availabilityList" class="availability-list" aria-live="polite"></ul>
+    </section>
+
     <section class="details">
       <article class="card info">
         <h3>Lieu</h3>

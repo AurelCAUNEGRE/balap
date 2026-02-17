@@ -210,6 +210,66 @@ h1 {
   padding: 20px;
 }
 
+.signup {
+  padding: 20px;
+}
+
+.signup p {
+  margin: 8px 0 12px;
+  color: #e8d9f2;
+}
+
+.availability-form {
+  display: grid;
+  gap: 8px;
+}
+
+.availability-form label {
+  font-weight: 700;
+  color: #f2eaf7;
+}
+
+.availability-form input,
+.availability-form textarea {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid rgba(212, 156, 234, 0.42);
+  background: rgba(21, 16, 30, 0.55);
+  color: #f2eaf7;
+  padding: 10px 12px;
+  font-family: "Manrope", sans-serif;
+}
+
+.availability-form textarea {
+  resize: vertical;
+}
+
+.availability-form input::placeholder,
+.availability-form textarea::placeholder {
+  color: #c9acd9;
+}
+
+.availability-form button {
+  width: fit-content;
+  margin-top: 4px;
+}
+
+.availability-status {
+  min-height: 1.4em;
+  margin: 10px 0 0;
+  color: #e7d4f4;
+  font-weight: 700;
+}
+
+.availability-list {
+  margin: 12px 0 0;
+  padding-left: 18px;
+}
+
+.availability-list li {
+  margin: 8px 0;
+}
+
 .info p {
   margin: 10px 0;
 }

@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "description": "Invitation soiree Balap au Pyla - 20 fevrier 2026",
+  "dependencies": {
+    "@upstash/redis": "^1.35.6"
+  },
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js"

@@ -1,4 +1,4 @@
-﻿const targetDate = new Date("2026-02-20T23:00:00+01:00");
+const targetDate = new Date("2026-02-20T23:00:00+01:00");
 
 const ids = {
   days: document.getElementById("days"),
@@ -8,6 +8,9 @@ const ids = {
 };
 
 const shareStatus = document.getElementById("shareStatus");
+const availabilityForm = document.getElementById("availabilityForm");
+const availabilityStatus = document.getElementById("availabilityStatus");
+const availabilityList = document.getElementById("availabilityList");
 
 function pad(value) {
   return String(value).padStart(2, "0");
@@ -120,3 +123,114 @@ async function shareInvitation() {
 }
 
 document.getElementById("shareBtn").addEventListener("click", shareInvitation);
+
+function setAvailabilityStatus(message) {
+  if (availabilityStatus) {
+    availabilityStatus.textContent = message;
+  }
+}
+
+function formatParticipantDate(isoDate) {
+  const parsed = new Date(isoDate);
+  if (Number.isNaN(parsed.getTime())) {
+    return "";
+  }
+  return parsed.toLocaleString("fr-FR", {
+    day: "2-digit",
+    month: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit"
+  });
+}
+
+function renderAvailabilityList(participants) {
+  if (!availabilityList) {
+    return;
+  }
+
+  availabilityList.innerHTML = "";
+  if (!participants.length) {
+    const li = document.createElement("li");
+    li.textContent = "Personne ne s'est encore inscrit.";
+    availabilityList.appendChild(li);
+    return;
+  }
+
+  participants.forEach((participant) => {
+    const li = document.createElement("li");
+    const submittedAt = formatParticipantDate(participant.createdAt);
+    const suffix = submittedAt ? ` (${submittedAt})` : "";
+    li.textContent = `${participant.fullName} - ${participant.goal}${suffix}`;
+    availabilityList.appendChild(li);
+  });
+}
+
+async function loadAvailability() {
+  if (!availabilityList) {
+    return;
+  }
+
+  try {
+    const response = await fetch("/api/availability");
+    const payload = await response.json();
+    if (!response.ok) {
+      if (payload && payload.error === "KV_NOT_CONFIGURED") {
+        setAvailabilityStatus("Le stockage n'est pas encore configuré.");
+        renderAvailabilityList([]);
+        return;
+      }
+      throw new Error("Unable to load availability list.");
+    }
+    renderAvailabilityList(Array.isArray(payload.items) ? payload.items : []);
+  } catch (_error) {
+    renderAvailabilityList([]);
+    setAvailabilityStatus("Liste indisponible pour le moment.");
+  }
+}
+
+async function submitAvailability(event) {
+  event.preventDefault();
+  if (!availabilityForm) {
+    return;
+  }
+
+  const formData = new FormData(availabilityForm);
+  const fullName = String(formData.get("fullName") || "").trim();
+  const goal = String(formData.get("goal") || "").trim();
+
+  if (!fullName || !goal) {
+    setAvailabilityStatus("Nom Prénom et objectif sont obligatoires.");
+    return;
+  }
+
+  setAvailabilityStatus("Envoi en cours...");
+  try {
+    const response = await fetch("/api/availability", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ fullName, goal })
+    });
+
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      if (payload && payload.error === "KV_NOT_CONFIGURED") {
+        setAvailabilityStatus("Le stockage n'est pas configuré sur Vercel.");
+        return;
+      }
+      throw new Error("Unable to save availability.");
+    }
+
+    availabilityForm.reset();
+    setAvailabilityStatus("Inscription enregistrée.");
+    await loadAvailability();
+  } catch (_error) {
+    setAvailabilityStatus("Impossible d'enregistrer l'inscription.");
+  }
+}
+
+if (availabilityForm) {
+  availabilityForm.addEventListener("submit", submitAvailability);
+  loadAvailability();
+}
